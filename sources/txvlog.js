@@ -1,0 +1,382 @@
+"use strict";
+/**
+ * avbox 渠道脚本 — txvlog (TXVlog)
+ *
+ * 样本: 暮色.apk (com.look.mbox20261204) · Flutter / DART AOT
+ * 来源: lib/arm64-v8a/libapp.so 字符串表静态提取（非动态抓包）
+ * 生成: tmp/scripts/gen_js.py
+ *
+ * 证据标签:
+ *   [Observed]           二进制字符串中真实存在的 URL / 端点 / 路由
+ *   [Inferred-structural] 由页面/模块词元推断的端点归属，未经动态验证
+ * 参数说明: DART 代码里的请求参数名编译在代码段，字符串表不可见 →
+ *          所有 params 原样透传，不臆造字段名。
+ */
+
+const CHANNEL = {
+  "code": "txvlog",
+  "name": "TXVlog",
+  "name_source": "Observed(ic_app 图标渠道表)",
+  "icon": true,
+  "icon_asset": "assets/flutter_assets/assets/images/ic_app_txvlog.png",
+  "has_module": true,
+  "module_files": [
+    "bean/config_vo.dart",
+    "bean/detail_vo.dart",
+    "bean/video_vo.dart",
+    "network/interceptor.dart",
+    "network/service.dart",
+    "page/home_child_page.dart",
+    "page/home_page.dart",
+    "page/player_page.dart",
+    "page/search_page.dart",
+    "page/video_page.dart",
+    "page/vlog_child_page.dart",
+    "page/vlog_page.dart",
+    "router/txvlog_route.dart",
+    "txvlog_main.dart"
+  ],
+  "routes": [
+    "/module/txvlog",
+    "/module/txvlog/bean/config_vo",
+    "/module/txvlog/bean/detail_vo",
+    "/module/txvlog/bean/video_vo",
+    "/module/txvlog/network/interceptor",
+    "/module/txvlog/network/service",
+    "/module/txvlog/page/home_child_page",
+    "/module/txvlog/page/home_page",
+    "/module/txvlog/page/player_page",
+    "/module/txvlog/page/search_page",
+    "/module/txvlog/page/video_page",
+    "/module/txvlog/page/vlog_child_page",
+    "/module/txvlog/page/vlog_page",
+    "/module/txvlog/player",
+    "/module/txvlog/router/txvlog_route",
+    "/module/txvlog/search",
+    "/module/txvlog/txvlog_main",
+    "/module/txvlog/video"
+  ],
+  "network": {
+    "service": true,
+    "interceptor": true,
+    "parse": false,
+    "transformer": false
+  },
+  "integration": "backend",
+  "capabilities": [
+    "detail",
+    "home",
+    "search"
+  ],
+  "direct_urls": [],
+  "direct_urls_evidence": null,
+  "endpoints_associated": [
+    {
+      "endpoint": "api.php/api/community/search",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api.php/api/contents/detail_content",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api.php/api/contents/search",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api.php/api/videos/detail",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api.php/api/videos/searchOld",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/app/media/home",
+      "evidence": "Inferred-structural: 渠道能力[home=首页/推荐位] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/app/media/topic/details",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/app/ping/config",
+      "evidence": "Inferred-structural: 渠道能力[home=首页/推荐位] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/app/search/details",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/index_items/more",
+      "evidence": "Inferred-structural: 渠道能力[home=首页/推荐位] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/v1/video",
+      "evidence": "Inferred-structural: 渠道能力[home=首页/推荐位] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/v1/video/key/",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/v2/index_items",
+      "evidence": "Inferred-structural: 渠道能力[home=首页/推荐位] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/v2/long/search/keyword",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/v2/search",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/v2/search/videoV2",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/v2/video/details/",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/video/detail",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/video/detailv2",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/video/hotLists",
+      "evidence": "Inferred-structural: 渠道能力[home=首页/推荐位] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/video/search",
+      "evidence": "Inferred-structural: 渠道能力[search=搜索] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/videos/detail",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    },
+    {
+      "endpoint": "api/vod/video",
+      "evidence": "Inferred-structural: 渠道能力[detail=详情/播放] ↔ 端点词元匹配"
+    }
+  ]
+};
+
+const API = {
+  // [Observed] 14 个硬编码 API 轮询域名（libapp.so 字符串表）
+  bases: [
+  "https://917api.26bb4xt.com/",
+  "https://917api.4c86d03.com/",
+  "https://917api.5ebd5d.com/",
+  "https://917api.b675211.com/",
+  "https://917api.deyhhc3.com",
+  "https://917api.ecmxb7e.com/",
+  "https://917api.fexsqz.com/",
+  "https://api.0yhxyky2v099lb9.com/",
+  "https://api.6b18726.com/",
+  "https://api.7d87e17.com/",
+  "https://api.b3d530f.com/",
+  "https://api.b7f3192.com/",
+  "https://api.c9wgdr.com/",
+  "https://api.he0jys.com/"
+],
+  // [Observed] 域名发布源: 每行一个可用 base
+  domainFeeds: [
+  "https://i.baf8.store/web1.txt",
+  "https://i.cocodea.live/web1.txt",
+  "https://i.ycslai.com/web1.txt",
+  "https://iq.axisa.cloud/web1.txt"
+],
+  // 该渠道关联端点（见 CHANNEL.endpoints_associated 的证据标签）
+  endpoints: [
+  "api/video/detail",
+  "api/app/media/home",
+  "api/video/search"
+],
+  // [Observed] 全局端点目录（同进程其它渠道共用同一后端）
+  catalogSize: 102,
+};
+
+const DIRECT_URLS = [];
+
+const LOCAL_PARSE = [];
+
+/* ---------------- 通用请求层 ---------------- */
+
+function joinUrl(base, p) {
+  return String(base).replace(/\/+$/, '') + '/' + String(p).replace(/^\/+/, '');
+}
+
+/**
+ * 轮询 API.bases 发起请求，返回首个拿到响应的结果。
+ * @param {string} p      端点路径（相对 API base）
+ * @param {object} opts   {method, query, body, headers, timeout, baseIndex}
+ */
+async function apiRequest(p, opts = {}) {
+  const { method = 'GET', query, body, headers = {}, timeout = 12000, baseIndex = 0 } = opts;
+  if (!API.bases.length) throw new Error('no API base available');
+  const order = API.bases.slice(baseIndex).concat(API.bases.slice(0, baseIndex));
+  let lastErr = null;
+  for (const base of order) {
+    const url = new URL(joinUrl(base, p));
+    if (query) {
+      for (const [k, v] of Object.entries(query)) {
+        if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
+      }
+    }
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), timeout);
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { accept: 'application/json', ...headers },
+        body: body == null ? undefined : (typeof body === 'string' ? body : JSON.stringify(body)),
+        signal: ac.signal,
+      });
+      const text = await res.text();
+      let data = text;
+      try { data = JSON.parse(text); } catch (_) { /* 非 JSON 原样返回 */ }
+      return { ok: res.ok, status: res.status, base, url: url.toString(), data };
+    } catch (e) {
+      lastErr = e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw new Error(`apiRequest failed: ${p} :: ${lastErr && lastErr.message}`);
+}
+
+/** [Observed] 域名池刷新: web1.txt 每行一个 API base */
+async function refreshBases(timeout = 8000) {
+  const found = [];
+  for (const feed of API.domainFeeds) {
+    try {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), timeout);
+      const res = await fetch(feed, { signal: ac.signal });
+      clearTimeout(t);
+      if (!res.ok) continue;
+      const txt = await res.text();
+      for (const line of txt.split(/\r?\n/)) {
+        const u = line.trim();
+        if (/^https?:\/\//i.test(u)) found.push(u.endsWith('/') ? u : u + '/');
+      }
+    } catch (_) { /* 单个 feed 失败不影响其它 */ }
+  }
+  const uniq = [...new Set(found)];
+  if (uniq.length) API.bases = uniq;
+  return API.bases;
+}
+
+/* ---------------- 渠道能力 ---------------- */
+
+/* [Inferred-structural] 能力=detail → api/video/detail */
+async function getDetail(params = {}, opts = {}) {
+  return apiRequest('api/video/detail', { ...opts, query: params });
+}
+
+/* [Inferred-structural] 能力=home → api/app/media/home */
+async function getHome(params = {}, opts = {}) {
+  return apiRequest('api/app/media/home', { ...opts, query: params });
+}
+
+/* [Inferred-structural] 能力=search → api/video/search */
+async function search(params = {}, opts = {}) {
+  return apiRequest('api/video/search', { ...opts, query: params });
+}
+
+/* ---------------- 直接站点（若有） ---------------- */
+
+/** [Observed] 从二进制提取到的直连站点 URL */
+async function directFetch(u = DIRECT_URLS[0], opts = {}) {
+  if (!u) throw new Error('no direct url for this channel');
+  const { timeout = 12000, headers = {} } = opts;
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), timeout);
+  try {
+    const res = await fetch(u, { headers: { 'user-agent': 'Mozilla/5.0', ...headers }, signal: ac.signal });
+    return { ok: res.ok, status: res.status, url: u, text: await res.text() };
+  } finally { clearTimeout(t); }
+}
+
+/** [Observed] 本地解析服务: 本机 6001/6002/6003/6005/6006 端口 */
+async function parseRemote(target, opts = {}) {
+  if (!LOCAL_PARSE.length) throw new Error('no local parse endpoint for this channel');
+  const { timeout = 15000 } = opts;
+  let lastErr = null;
+  for (const ep of LOCAL_PARSE) {
+    const u = ep.includes('?') ? ep + encodeURIComponent(target) : joinUrl(ep, encodeURIComponent(target));
+    const ac = new AbortController();
+    const t = setTimeout(() => ac.abort(), timeout);
+    try {
+      const res = await fetch(u, { signal: ac.signal });
+      const text = await res.text();
+      let data = text;
+      try { data = JSON.parse(text); } catch (_) {}
+      return { ok: res.ok, status: res.status, url: u, data };
+    } catch (e) {
+      lastErr = e;
+    } finally { clearTimeout(t); }
+  }
+  throw new Error(`parseRemote failed: ${target} :: ${lastErr && lastErr.message}`);
+}
+
+/* ---------------- 路由 / 元信息 ---------------- */
+
+/** [Observed] 该渠道在 App 内的 Flutter 路由（可直接作为 deep-link 目标） */
+function routes() { return CHANNEL.routes.slice(); }
+
+/** [Observed] 渠道入口路由（仅图标渠道没有 Dart 模块，返回 null） */
+function entryRoute() {
+  return CHANNEL.has_module ? `/module/${CHANNEL.code}` : null;
+}
+
+/** [Observed] 图标资源路径（APK 内 assets/flutter_assets/...） */
+function iconAsset() { return CHANNEL.icon_asset; }
+
+function info() {
+  return {
+    code: CHANNEL.code,
+    name: CHANNEL.name,
+    integration: CHANNEL.integration,
+    capabilities: CHANNEL.capabilities,
+    endpoints: API.endpoints,
+    directUrls: DIRECT_URLS,
+    hasModule: CHANNEL.has_module,
+    iconAsset: CHANNEL.icon_asset,
+    network: CHANNEL.network,
+    evidence: {
+      name: CHANNEL.name_source,
+      directUrls: CHANNEL.direct_urls_evidence,
+      endpoints: 'Inferred-structural（页面/模块词元 ↔ 端点词元）',
+    },
+  };
+}
+
+module.exports = {
+  CHANNEL, API, DIRECT_URLS, LOCAL_PARSE,
+  apiRequest, refreshBases, directFetch, parseRemote,
+  routes, entryRoute, iconAsset, info,
+  getDetail, getHome, search
+};
+
+/* ---------------- 独立运行 ---------------- */
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  const asJson = args.includes('--json');
+  const probe = args.includes('--probe');
+  const out = info();
+  console.log(asJson ? JSON.stringify(out, null, 2)
+    : `[${out.code}] ${out.name} | ${out.integration} | caps=${out.capabilities.join(',') || '-'}\n` +
+      `  endpoints(${out.endpoints.length}): ${out.endpoints.join(', ') || '-'}\n` +
+      `  direct: ${out.directUrls.join(', ') || '-'}\n` +
+      `  entry: ${entryRoute() || '(无模块，仅图标入口)'}  icon: ${out.iconAsset || '-'}`);
+  if (probe && out.endpoints.length) {
+    apiRequest(out.endpoints[0]).then(r => console.log('probe', out.endpoints[0], r.status, String(JSON.stringify(r.data)).slice(0, 300)))
+      .catch(e => console.error('probe failed:', e.message));
+  }
+}
