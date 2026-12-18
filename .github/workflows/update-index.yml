@@ -1,0 +1,66 @@
+name: Update plugin index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sources/**'
+      - 'registry/**'
+      - 'tools/**'
+      - '.github/workflows/update-index.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-index
+  cancel-in-progress: false
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Rebuild index.json (sha256 of every source script)
+        run: node tools/build_index.mjs
+
+      - name: Validate index.json
+        run: |
+          node -e '
+          const fs = require("fs"), crypto = require("crypto");
+          const idx = JSON.parse(fs.readFileSync("index.json", "utf8"));
+          if (idx.apiVersion !== 2) throw new Error("apiVersion must be 2");
+          if (!Array.isArray(idx.sources) || !idx.sources.length) throw new Error("empty sources");
+          const keys = new Set();
+          for (const e of idx.sources) {
+            if (!/^[A-Za-z0-9_-]{1,100}$/.test(e.key) || e.key === "_app") throw new Error("bad key: " + e.key);
+            if (keys.has(e.key)) throw new Error("duplicate key: " + e.key);
+            keys.add(e.key);
+            if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(e.version)) throw new Error(e.key + ": bad version");
+            if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(e.minAppVersion)) throw new Error(e.key + ": bad minAppVersion");
+            if (!/^[0-9a-f]{64}$/.test(e.sha256)) throw new Error(e.key + ": bad sha256");
+            if (e.apiVersion !== 2) throw new Error(e.key + ": bad entry apiVersion");
+            const buf = fs.readFileSync(e.file);
+            const real = crypto.createHash("sha256").update(buf).digest("hex");
+            if (real !== e.sha256) throw new Error(e.key + ": sha256 mismatch");
+          }
+          console.log("index.json OK:", idx.sources.length, "entries");
+          '
+
+      - name: Commit index.json if changed
+        run: |
+          if git diff --quiet -- index.json; then
+            echo "index.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "chore: update index.json (sha256 $(date -u +%Y-%m-%dT%H:%MZ))"
+          git push
