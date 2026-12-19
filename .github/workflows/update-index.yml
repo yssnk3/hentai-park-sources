@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'sources/**'
-      - 'registry/**'
+      - 'park/**'
       - 'tools/**'
       - '.github/workflows/update-index.yml'
   workflow_dispatch:
