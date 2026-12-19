@@ -399,7 +399,7 @@
 
   Park.register({
     key: 'insav',
-    name: 'InsAv',
+    name: 'Ins视频',
     version: '1.0.0',
     minAppVersion: '0.9.2',
     type: 'article',

@@ -49,11 +49,11 @@
     },
     {
       "key": "aijav",
-      "name": "AiJav",
+      "name": "爱AV",
       "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/aijav.js",
-      "sha256": "fecb72ae82a01f6761e95afb3efa2dced9ae0e46419cee9ff6bc3cf8ac8ec2b1",
+      "sha256": "c5d1f2f00e8d824861ef9f6f1077163818232673ce40f96bff3adff8c813d6b7",
       "apiVersion": 2
     },
     {
@@ -130,11 +130,11 @@
     },
     {
       "key": "hdb",
-      "name": "HDB",
+      "name": "HD吧",
       "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/hdb.js",
-      "sha256": "4bfc564ed7fa5c4669285ff9ef68791d29e1413c491f1e343259105506362899",
+      "sha256": "aef6202e8a0352d20b3960064360f4df19b9de5d912d36f661ad9c4981d54b0b",
       "apiVersion": 2
     },
     {
@@ -193,11 +193,11 @@
     },
     {
       "key": "insav",
-      "name": "InsAv",
+      "name": "Ins视频",
       "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/insav.js",
-      "sha256": "b970f29230ec65d81b0f969435b92a0b5e3e740229a0efb14a15010abc61ba3e",
+      "sha256": "4c39cbda1a61315c521dde0b216878ff0ba0a22c618904aefec150ce52bc5fbb",
       "apiVersion": 2
     },
     {
@@ -247,11 +247,11 @@
     },
     {
       "key": "lclf",
-      "name": "LC-LF",
+      "name": "LC图文",
       "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/lclf.js",
-      "sha256": "a860906fa7e7b8f373f7bc936fe1ca429b334c9a308727a8d2ebc2e20446d033",
+      "sha256": "ddc5d12bd51e6459af67cde2985187bc0575a02c71fd7be255db8e32d476d21f",
       "apiVersion": 2
     },
     {
@@ -283,11 +283,11 @@
     },
     {
       "key": "mdtv",
-      "name": "MdTv",
+      "name": "麻豆TV",
       "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/mdtv.js",
-      "sha256": "09e8aaa7db420fc2566aeb5b9c46153c1756100faff5f87e8d5cf7b8c6aa5033",
+      "sha256": "599f5b58f497ae62a30cd00853e7ad7c1dfdf7944f27544e2615ad5229c82fff",
       "apiVersion": 2
     },
     {

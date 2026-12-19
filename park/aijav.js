@@ -399,7 +399,7 @@
 
   Park.register({
     key: 'aijav',
-    name: 'AiJav',
+    name: '爱AV',
     version: '1.0.0',
     minAppVersion: '0.9.2',
     type: 'article',

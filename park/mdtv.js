@@ -399,7 +399,7 @@
 
   Park.register({
     key: 'mdtv',
-    name: 'MdTv',
+    name: '麻豆TV',
     version: '1.0.0',
     minAppVersion: '0.9.2',
     type: 'article',

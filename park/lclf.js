@@ -83,7 +83,7 @@
 
   Park.register({
     key: 'lclf',
-    name: 'LC-LF',
+    name: 'LC图文',
     version: '1.0.0',
     minAppVersion: '0.9.2',
     type: 'article',
