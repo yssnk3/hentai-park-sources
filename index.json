@@ -49,11 +49,11 @@
     },
     {
       "key": "aijav",
-      "name": "AiJAV",
-      "version": "0.1.0",
+      "name": "AiJav",
+      "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/aijav.js",
-      "sha256": "65ca012b5a34feacff5847b7b6f16ddb3baedd21c4f9977402009dcbf695df2f",
+      "sha256": "fecb72ae82a01f6761e95afb3efa2dced9ae0e46419cee9ff6bc3cf8ac8ec2b1",
       "apiVersion": 2
     },
     {
@@ -131,10 +131,10 @@
     {
       "key": "hdb",
       "name": "HDB",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/hdb.js",
-      "sha256": "1639af1f6c5a8a085eb5193a118f93c68db16822d8de9d9c9434c5567c352ac4",
+      "sha256": "4bfc564ed7fa5c4669285ff9ef68791d29e1413c491f1e343259105506362899",
       "apiVersion": 2
     },
     {
@@ -193,11 +193,11 @@
     },
     {
       "key": "insav",
-      "name": "InsAV",
-      "version": "0.1.0",
+      "name": "InsAv",
+      "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/insav.js",
-      "sha256": "43489ae23990d5a629d6ef9791833519398ffc4634307ae20dc42882b4f9d2d2",
+      "sha256": "b970f29230ec65d81b0f969435b92a0b5e3e740229a0efb14a15010abc61ba3e",
       "apiVersion": 2
     },
     {
@@ -248,10 +248,10 @@
     {
       "key": "lclf",
       "name": "LC-LF",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/lclf.js",
-      "sha256": "c106f4c52b8f5af6c553392c64bed4ace9ff1fc88b6e200e64a5c9850a27adff",
+      "sha256": "a860906fa7e7b8f373f7bc936fe1ca429b334c9a308727a8d2ebc2e20446d033",
       "apiVersion": 2
     },
     {
@@ -283,11 +283,11 @@
     },
     {
       "key": "mdtv",
-      "name": "MDTV",
-      "version": "0.1.0",
+      "name": "MdTv",
+      "version": "1.0.0",
       "minAppVersion": "0.9.2",
       "file": "park/mdtv.js",
-      "sha256": "2e00f3fa5773db04a6ec625d8a2f91d165fe96bc089cad67e9476a4e56a8ad0f",
+      "sha256": "09e8aaa7db420fc2566aeb5b9c46153c1756100faff5f87e8d5cf7b8c6aa5033",
       "apiVersion": 2
     },
     {

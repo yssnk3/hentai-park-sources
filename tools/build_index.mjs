@@ -15,7 +15,8 @@ const isVer = v => /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(v);
 const sha256 = b => createHash('sha256').update(b).digest('hex');
 
 // 生成器对 version/minAppVersion 用单引号、其余字段用双引号，两种引号都要接受
-const DEF = /__def = \{\s*\n\s*key: ['"]([^'"]+)['"],\n\s*name: ['"]([^'"]+)['"],\n\s*version: ['"]([^'"]+)['"],\n\s*minAppVersion: ['"]([^'"]+)['"]/;
+// 兼容两种生成器形状：var __def = { ... } 与 Park.register({ ... })
+const DEF = /(?:__def = \{|Park\.register\(\{)\s*\n\s*key: ['"]([^'"]+)['"],\n\s*name: ['"]([^'"]+)['"],\n\s*version: ['"]([^'"]+)['"],\n\s*minAppVersion: ['"]([^'"]+)['"]/;
 
 const entries = [];
 const problems = [];
